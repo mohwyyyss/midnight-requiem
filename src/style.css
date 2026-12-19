@@ -1,0 +1,168 @@
+:root{--bg:#0B0F0C;--surface:#151D17;--text:#E6EDE3;--muted:#9FAE9F;--accent:#F2A900;--solid:#B57F00;--border:#33402F;--heading:#FFFFFF;--danger:#E8503A;--display:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--body:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--xs:.7rem;--sm:.82rem;--md:1rem;--lg:1.4rem;--xl:2.6rem;--hero:clamp(3rem,5.4vw,4.6rem);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--r1:4px;--r2:12px;--shadow:0 8px 24px #0006;--deep:0 24px 80px #0009}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--body)}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid var(--border);border-radius:var(--r1);background:var(--surface);padding:var(--s2) var(--s3);transition:background .15s,transform .15s}button:hover{background:var(--solid)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a{color:var(--text)}[hidden]{display:none!important}#stage,#stage>canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}canvas{display:block}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 58% 45%,transparent 25%,#0804079c 100%)}#masthead{position:fixed;top:0;inset-inline:0;z-index:12;display:flex;align-items:center;justify-content:space-between;padding:var(--s4) var(--s6);border-bottom:1px solid #bbaaaa25;background:linear-gradient(#0b0f0c99,transparent)}.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;font:700 var(--lg) var(--display);letter-spacing:.16em;direction:ltr}.brand small{display:block;font:var(--xs) var(--body);letter-spacing:.3em;color:var(--muted);margin-top:var(--s1)}.sigil{font-size:var(--xl);font-style:italic;color:var(--accent);border-right:1px solid var(--border);padding-right:var(--s3)}.chapter{font-size:var(--sm);color:var(--muted)}.chapter span{margin:0 var(--s3);color:var(--accent)}.quiet{background:#0b0f0c88;color:var(--muted);font-size:var(--sm)}.screen{position:fixed;inset:0;z-index:10}.intro{background:linear-gradient(270deg,#0b0f0cf2 0%,#0b0f0cbc 27%,transparent 66%);padding:clamp(110px,16vh,170px) var(--s6) var(--s6)}.intro-copy{max-width:530px;width:45%;position:relative;z-index:2}.eyebrow{font-size:var(--xs);color:var(--accent);letter-spacing:.16em;line-height:1.7;margin:0 0 var(--s3)}h1{font-family:var(--display);font-size:var(--hero);font-weight:400;line-height:1.05;letter-spacing:-.055em;margin:0 0 var(--s4);color:var(--heading)}h2{color:var(--heading)}h1 span{color:var(--muted)}h1 em{font-weight:400;color:var(--accent)}.lede{color:var(--muted);font-size:var(--md);line-height:1.8;max-width:44ch;margin:0 0 var(--s4)}.mode-picker{display:flex;gap:var(--s2);margin-bottom:var(--s3)}.mode-picker button{flex:1;text-align:left;font-size:var(--sm);background:#0b0f0c99;padding:var(--s3)}.mode-picker small{display:block;color:var(--muted);font-size:var(--xs);margin-top:var(--s2)}.mode-picker .selected{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}.primary{background:var(--solid);border-color:var(--accent);color:#141005;font-weight:700;padding:var(--s3) var(--s5);box-shadow:var(--shadow)}#btn-start{width:100%;text-align:left}#btn-start::after{content:'→';float:right}#load-status,.micro{font-size:var(--xs);color:var(--muted);line-height:1.6}.micro{opacity:.8}.character-label{position:absolute;bottom:19%;left:16%;direction:ltr;text-align:left;text-shadow:var(--shadow)}.character-label span{font-size:var(--xs);letter-spacing:.18em;color:var(--muted)}.character-label strong{display:block;font:italic var(--xl) var(--display);letter-spacing:.12em;margin-top:var(--s2)}.character-label p{font-size:var(--xs);letter-spacing:.1em}.character-label i{color:var(--accent);margin:var(--s2)}.intro-foot{position:absolute;bottom:var(--s4);inset-inline:var(--s6);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:var(--xs)}#hud{position:fixed;inset:0;pointer-events:none;z-index:4;text-shadow:0 2px 8px #000}body.playing #masthead{display:none}.mission{position:absolute;top:var(--s4);left:var(--s4);display:flex;flex-direction:column;gap:var(--s2);text-align:left;font-size:var(--sm);z-index:6}.mission strong{font-size:var(--md)}.mission .eyebrow{margin:0}.style-rank{position:absolute;right:var(--s4);top:80px;display:flex;flex-direction:column;text-align:center;min-width:100px;direction:ltr}.style-rank small,.style-rank span{font-size:var(--xs);letter-spacing:.15em}.style-rank strong{font:italic 700 var(--hero) var(--display);line-height:1;color:var(--accent)}.meter{height:4px;background:var(--border);overflow:hidden;margin-top:var(--s2)}.meter i{display:block;height:100%;width:0;background:var(--accent);transform-origin:left}.health{height:8px}.health i{width:100%;background:var(--text)}.armor i{background:var(--muted)}.vitals{position:absolute;left:var(--s4);bottom:var(--s6);width:240px;direction:ltr}.vitals .eyebrow{display:flex;justify-content:space-between;color:var(--text)}.energy-label{display:flex;justify-content:space-between;font-size:var(--xs);margin-top:var(--s3);color:var(--muted)}kbd{font:var(--xs) var(--body);border:1px solid var(--border);padding:2px 5px;border-radius:var(--r1);margin-inline:var(--s1)}.ammo{position:absolute;right:var(--s4);bottom:var(--s6);direction:ltr;display:flex;flex-direction:column;gap:var(--s2);text-align:right}.ammo small,.ammo span{font-size:var(--xs);color:var(--muted)}.ammo strong{font:var(--xl) var(--display)}#crosshair,#hitmarker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:var(--lg)}#hitmarker{opacity:0;color:var(--accent);font-size:var(--xl);transition:opacity .18s ease-out,transform .18s ease-out}#killfeed{position:absolute;right:calc(env(safe-area-inset-right,0px) + var(--s4));top:200px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;color:var(--accent);font-size:var(--sm);white-space:nowrap}
+#killfeed div.hellstreak{border-right-color:#ff5a1a;color:#ffd392}#killfeed div{background:#0b0f0c99;padding:2px 8px;border-right:2px solid var(--accent)}#notice{position:absolute;top:20%;left:50%;transform:translateX(-50%);font-size:var(--sm);text-align:center;max-width:70%;background:#0b0f0c99;padding:var(--s2) var(--s3);border-left:2px solid var(--accent)}#notice:empty{display:none}#voice-line{position:absolute;z-index:7;pointer-events:none;top:27%;left:50%;transform:translateX(-50%);font-size:var(--sm);font-style:italic;text-align:center;max-width:70%;background:#0b0f0c99;padding:var(--s2) var(--s3);border-left:2px solid var(--accent)}#voice-line:empty{display:none}#threat{position:absolute;top:42%;left:50%;color:var(--accent)}#damage-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(transparent 40%,color-mix(in srgb,var(--danger) 47%,transparent));pointer-events:none}.game-toolbar{position:absolute;top:var(--s4);right:var(--s4);display:flex;gap:var(--s2);pointer-events:auto}.desktop-guide{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3);font-size:var(--xs);max-width:96vw;color:var(--muted)}#compass{position:absolute;top:var(--s3);left:50%;transform:translateX(-50%);width:220px;height:24px;overflow:hidden;border:1px solid var(--border);border-radius:var(--r1);background:#0b0f0c99;z-index:6}#compass::after{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--accent);transform:translateX(-50%)}#compass-strip{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;will-change:transform}#compass-strip span{width:60px;flex:none;text-align:center;font-size:var(--xs);color:var(--muted);letter-spacing:.1em}#compass-strip span:nth-child(4n+1){color:var(--heading);font-weight:700}.modal{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:var(--s4);background:#0b0f0ce8;padding:var(--s4);text-align:center;backdrop-filter:blur(8px)}h2{font:var(--xl) var(--display);margin:0}.modal p{line-height:1.7;max-width:60ch}.modal .primary{min-width:220px}dialog{max-width:min(600px,90vw);max-height:85dvh;border:1px solid var(--border);border-radius:var(--r2);background:var(--bg);color:var(--text);padding:var(--s5);box-shadow:var(--deep)}dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}dialog p{font-size:var(--sm);line-height:1.9;color:var(--muted)}dialog h2{padding-top:var(--s5)}.dialog-close{position:absolute;top:var(--s2);left:var(--s2)}dialog .eyebrow{margin-top:var(--s5)}dialog .eyebrow+h2{padding-top:0}
+/* Pass 22 T3: collapsible controls reference on the pause screen */
+.controls-ref{pointer-events:auto;max-width:min(560px,88vw);border:1px solid var(--border);border-radius:var(--r1);background:#0b0f0c88;padding:var(--s2) var(--s3);text-align:left}
+.controls-ref summary{cursor:pointer;font-size:var(--sm);color:var(--accent);letter-spacing:.12em;list-style:none;min-height:44px;display:flex;align-items:center}
+.controls-ref summary::before{content:'▸';margin-right:var(--s2)}
+.controls-ref[open] summary::before{content:'▾'}
+.controls-ref dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);margin:var(--s2) 0 0;font-size:var(--xs);line-height:1.9}
+.controls-ref dt{color:var(--muted)}
+.controls-ref dd{margin:0}#touch-ui{position:fixed;inset:0;pointer-events:none;z-index:5}#look-zone{position:absolute;top:25%;right:0;bottom:220px;width:60%;pointer-events:auto;touch-action:none}#joy-base{position:absolute;left:var(--s4);bottom:calc(135px + env(safe-area-inset-bottom));width:112px;height:112px;border:1px solid var(--border);border-radius:50%;background:#0b0f0c88;pointer-events:auto;touch-action:none}#joy-knob{position:absolute;width:44px;height:44px;left:33px;top:33px;border:1px solid var(--accent);border-radius:50%;background:var(--danger)66}.touch-actions{position:absolute;right:var(--s3);bottom:calc(130px + env(safe-area-inset-bottom));width:172px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}.touch-actions button{min-width:44px;padding:var(--s2) var(--s1);font-size:var(--xs);background:#0b0f0cd9;touch-action:none}.touch-primary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.touch-primary .fire{grid-column:1/3;background:var(--solid)}.hud-more-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.hud-more-btn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:var(--s2) var(--s1);font-size:var(--xs);background:#0b0f0cd9;border:1px solid var(--border);border-radius:var(--r1);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;text-align:center}.hud-more-btn::before{content:'⋯ More'}.hud-more-toggle:checked~.touch-primary .hud-more-btn::before{content:'✕ Less'}.hud-more-toggle:focus-visible~.touch-primary .hud-more-btn{outline:2px solid var(--accent);outline-offset:4px}.touch-more{display:none;grid-template-columns:repeat(3,1fr);gap:8px}.hud-more-toggle:checked~.touch-more{display:grid}.touch-more button{font-size:.68rem;line-height:1.15}
+.intro.walktest .intro-copy,.intro.walktest .character-label{opacity:.15;pointer-events:none}
+
+.city-nav{position:absolute;left:var(--s4);bottom:180px;width:132px;display:grid;gap:var(--s1);font-size:var(--xs);padding:var(--s2);background:var(--surface);border:1px solid var(--border);border-radius:var(--r1)}.city-nav canvas{width:100%;height:auto}.city-nav strong{color:var(--accent)}.city-nav small{color:var(--muted);font-size:var(--xs)}.city-nav .legend{display:none}.armor-row{display:flex;align-items:center;gap:var(--s2)}.armor-row small{color:var(--muted);font-variant-numeric:tabular-nums}.armor-row .meter{flex:1;margin-top:0}@media(max-width:600px){#wanted{margin-top:var(--s3)}.city-nav{width:108px;top:238px;bottom:auto;left:max(var(--s2),env(safe-area-inset-left));font-size:var(--xs)}.city-nav canvas{height:auto;aspect-ratio:1/1}.city-nav .legend{display:none}}
+.intro.walktest .intro-copy,.intro.walktest .character-label{opacity:.15;pointer-events:none}
+/* Dedicated victory composition: full-screen gothic stage, distinct from the
+   defeat modal — radial dusk backdrop, ornamental rule, display-serif headline */
+.victory-screen{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.5vh,20px);text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 32%,#241019 0%,#0b0f0c 72%)}
+.victory-screen[hidden]{display:none}
+.victory-screen h2{margin:0;font:italic 700 clamp(2rem,6vw,3.4rem)/1.15 var(--display);color:var(--accent);letter-spacing:.02em;text-wrap:balance}
+/* Hand-drawn engraved filigree canvas sits under a sparse geometric SVG
+   skeleton (central diamond + guiding curves): the canvas supplies the
+   hairline engraving variation, the SVG keeps the symmetric layout */
+.v-ornament{width:min(340px,64vw);position:relative}
+.v-ornament canvas,.v-ornament svg{display:block;width:100%;height:auto}
+.v-ornament svg{position:absolute;inset:0;filter:drop-shadow(0 0 6px #f2a90033)}
+.v-stats{margin:0;font:var(--md) var(--body);color:var(--text);font-variant-numeric:tabular-nums}
+.v-rank-line{margin:0;font:var(--md) var(--body);color:var(--muted)}
+.v-rank-line strong{font:italic 700 2.6rem/1 var(--display);color:var(--accent);vertical-align:middle;margin-left:6px}
+/* Dedicated defeat composition: a colder, darker counterpart to the victory
+   stage — same symmetric engraved ornament, but in ember-red with an inverted
+   diamond, headline in pale ash instead of gold, letter-spaced small-caps. */
+.defeat-screen{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.5vh,20px);text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 68%,#120a10 0%,#070407 78%)}
+.defeat-screen[hidden]{display:none}
+.defeat-screen h2{margin:0;font:italic 700 clamp(2rem,6vw,3.4rem)/1.15 var(--display);color:var(--text);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 18px var(--danger)55;text-wrap:balance}
+.defeat-screen .eyebrow{color:var(--danger)}
+.d-score{margin:0;font:var(--md) var(--body);color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.defeat-screen .primary,.defeat-screen .quiet{min-width:44px}
+.victory-screen .primary,.victory-screen .quiet{min-width:44px}
+/* The absolutely-positioned intro footer overlays the mode buttons at phone
+   width and intercepts their clicks; pass pointer events through except on
+   its own interactive children. */
+.intro-foot{pointer-events:none}
+.intro-foot button,.intro-foot a{pointer-events:auto}
+
+.style-rank strong.rank-pop{animation:rank-pop .35s ease-out}
+@keyframes rank-pop{0%{transform:scale(1.7) rotate(-4deg)}55%{transform:scale(.92) rotate(1deg)}100%{transform:scale(1) rotate(0)}}
+/* Step 40 — final Devil Trigger HUD: centre-top countdown (burning amber,
+   urgent red pulse under 30 s), the style rank letter burns while the final
+   trigger runs, the boss bar glows orange while the seal is cracked open,
+   and the victory screen carries the finisher's word. */
+#dt-timer{position:absolute;top:84px;left:50%;transform:translateX(-50%);font:700 var(--md) var(--display);letter-spacing:.22em;color:#ffb347;text-shadow:0 0 14px #ff5a1a,0 2px 8px #000;white-space:nowrap;z-index:6}
+#dt-timer.urgent{color:#ff3b30;animation:dt-urgent .8s ease-in-out infinite}
+@keyframes dt-urgent{0%,100%{opacity:1}50%{opacity:.45}}
+.style-rank strong.dt-burning{color:#ff5a1a;text-shadow:0 0 18px #ff3a00,0 0 40px #ff3a00}
+#boss-bar .meter i.seal-open{background:#ff7a1a;box-shadow:0 0 14px #ff7a1a}
+#v-flavour{color:#ff5a1a;letter-spacing:.3em;font-size:var(--md);margin:0}
+#v-flavour:empty{display:none}
+/* Media queries last: every base and feature rule above is defined before
+   any breakpoint, so overrides always win by source order. */
+@media(max-width:800px){#masthead{padding:var(--s3) var(--s4)}.chapter{display:none}.intro{padding:100px var(--s4) var(--s4);background:linear-gradient(0deg,#0b0f0cfa 8%,#0b0f0ce6 45%,#0b0f0c44 90%);display:flex;align-items:flex-end}.intro-copy{width:100%;max-width:500px;margin:0 auto 68px}.intro-copy h1{font-size:clamp(2.8rem,10vw,4rem)}.lede{font-size:var(--sm);line-height:1.7;margin-bottom:var(--s3)}.character-label{display:none}.intro-foot{inset-inline:var(--s4);bottom:var(--s3);gap:var(--s2)}.intro-foot>span{max-width:50%;line-height:1.7}.mission{left:var(--s3);top:var(--s3);max-width:52%;gap:2px;font-size:var(--xs)}.mission .eyebrow{font-size:.55rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mission strong{font-size:.68rem;white-space:normal}#wanted:empty{display:none}.style-rank{right:var(--s3);top:80px;min-width:65px;background:#0b0f0c88;border-radius:var(--r1);padding:4px 6px}.style-rank strong{font-size:var(--xl)}.style-rank small,.style-rank span{font-size:.55rem}.vitals{left:var(--s3);bottom:max(var(--s4),env(safe-area-inset-bottom));width:190px}.ammo{right:var(--s3);bottom:max(var(--s4),env(safe-area-inset-bottom))}.ammo strong{font-size:var(--lg)}.game-toolbar{right:var(--s3);top:var(--s3);gap:6px}.game-toolbar button{min-height:36px;padding:6px;font-size:11px}#pause-toggle{min-width:44px;min-height:44px;padding:6px 12px;font-size:16px}
+/* UI section: the camera/mute labels are long state sentences ("Switch to
+   first person" / "Sound on") — at 390px the three toolbar buttons span
+   ~300px and collide with the centred compass. Collapse them to short
+   state-agnostic control names; the aria-labels keep the full meaning. */
+#camera-toggle,#mute-toggle{display:none}/* step 40: phones show pause + 4 primaries only (≤5 visible buttons); camera/mute stay on the desktop toolbar — phones use TPP default + hardware volume + the pause-screen sound sliders */
+.desktop-guide{display:none}#compass{width:150px;top:84px}.loot-label{font-size:.7rem;max-width:40vw}#notice{top:32%;left:56%;max-width:50vw;font-size:var(--xs)}#voice-line{top:39%;left:56%;max-width:50vw;font-size:var(--xs)}#load-status,.micro{margin:var(--s2) 0}.mode-picker button{padding:var(--s2);min-height:60px}.intro .eyebrow{margin-bottom:var(--s2)}}@media(max-height:650px){.intro-copy h1{font-size:var(--xl)}.intro-copy{margin-bottom:40px}.lede,.micro{display:none}.intro{padding-top:90px}.intro-foot{bottom:var(--s2)}#joy-base{bottom:calc(100px + env(safe-area-inset-bottom))}.touch-actions{bottom:calc(130px + env(safe-area-inset-bottom))}.touch-more{grid-template-columns:repeat(4,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(min-width:801px) and (pointer:fine){#touch-ui{display:none}}@media(min-width:1600px){:root{--hero:clamp(2.6rem,3.6vw,4.2rem)}.intro{padding-top:clamp(96px,11vh,132px)}.intro-copy{max-width:480px}.lede{margin-bottom:var(--s3);line-height:1.65}.character-label{bottom:auto;top:clamp(96px,11vh,132px);left:auto;right:6%}.mode-picker button{min-height:64px}.micro{display:none}.intro-foot span{max-width:60%}}
+
+
+/* Floating combat feedback (round 33 T2): pooled HUD divs projected from
+   world space - amber damage numbers, red kill confirmations. */
+.float-num{position:absolute;transform:translate(-50%,-100%);font:700 1.05rem var(--body);letter-spacing:.04em;white-space:nowrap;pointer-events:none;will-change:left,top,opacity}
+.float-num.dmg{color:#ffd392;font-size:1.35rem;text-shadow:0 2px 6px #000c,0 0 14px #ff5a2a55}
+.float-num.kill-pop{color:var(--accent);font-size:1.25rem;font-style:italic;letter-spacing:.12em;text-shadow:0 2px 10px #000d}
+/* Round 44 T3: Devil Trigger crits — hotter, larger number, burning crosshair */
+.float-num.crit{color:#ff8a5c;font-size:1.3rem;text-shadow:0 2px 8px #000c,0 0 10px #ff5a2a99}
+#hitmarker.crit{color:#ff8a5c;text-shadow:0 0 12px #ff5a2a}
+/* Round 57: world-anchored pickup label, projected + clamped in main.js so it
+   never clips at the viewport edge (the old sprite did). */
+/* UI section: loot labels get a dark pill so they stay readable over the
+   bright scene. Their position is projected by main.js; the pill only fixes
+   legibility — the touch-zone collision itself needs the main.js patch
+   noted in the section report (resolveLootLabels rects). */
+.loot-label{position:absolute;transform:translate(-50%,-100%);font:700 .8rem var(--body);letter-spacing:.18em;color:#fff;text-shadow:0 1px 5px #000d;white-space:nowrap;pointer-events:none;will-change:left,top,opacity;background:#0b0f0cd9;border:1px solid var(--border);border-radius:var(--r1);padding:3px 8px;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+
+/* Round 35 T1a/T2a: boss health bar + wave intro card (token-driven).
+   Round 56: dropped below the compass strip (top 12px + 24px high) so the
+   boss-head label never collides with it in first or third person. */
+#boss-bar{position:fixed;top:44px;left:50%;transform:translateX(-50%);width:min(520px,60%);text-align:center;z-index:5;pointer-events:none}
+#boss-bar .boss-head{font-size:var(--xs);letter-spacing:.3em;color:var(--accent);text-shadow:var(--shadow)}
+#boss-bar .meter{height:8px;margin-top:var(--s2);background:#0b0f0ccc;border:1px solid var(--border)}
+#boss-bar .meter i{background:var(--solid);transition:width .15s ease-out}
+/* Step 54 (Fable Q10): wave banner replaces the central card — top-centre,
+   31% viewport wide (28–34% band), 56 px high (48–64 px band), 5% below the
+   top safe area. No dim, no blur, no backdrop: it never blocks the centre.
+   Reveal/exit timing is driven per frame in JS (hud()), so there is no CSS
+   opacity transition here. In combat it collapses to a small "7 / 10" pill.
+   When the boss bar is up, the banner drops below it so the boss title keeps
+   the upper third and the reticle + enemy torso stay clear. */
+#wave-card{position:fixed;top:calc(env(safe-area-inset-top,0px) + 5vh);left:50%;transform:translateX(-50%);width:31vw;min-width:300px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:5;pointer-events:none;text-align:center}
+#wave-card.collapsed{height:28px;width:auto;min-width:0;padding:0 14px;background:#0b0f0c99;border:1px solid var(--border);border-radius:var(--r1)}
+#hud:has(#boss-bar:not([hidden])) #wave-card{top:calc(env(safe-area-inset-top,0px) + 5vh + 48px)}
+/* Round 78 (T2 blind judge): bottom HUD strip needs a scrim — the HP bar and
+   weapon name sat on near-black ground with unreadable contrast. */
+#hud::after{content:'';position:fixed;left:0;right:0;bottom:0;height:96px;background:linear-gradient(to top,rgba(5,6,10,.72),transparent);pointer-events:none;z-index:1}
+#wave-card-title{font:700 1.15rem var(--display);letter-spacing:.12em;color:var(--text);text-shadow:var(--deep);white-space:nowrap}
+#wave-card.collapsed #wave-card-title{font-size:.9rem}
+#wave-card-sub{font-size:var(--xs);letter-spacing:.3em;color:var(--accent);white-space:nowrap}
+@media(max-width:800px){#boss-bar{width:60%;left:46%;top:116px}#boss-bar .boss-head{font-size:.62rem;letter-spacing:.18em;white-space:nowrap}#hud:has(#boss-bar:not([hidden])) .style-rank{top:170px}#dt-timer{top:150px;font-size:var(--sm)}#wave-card-title{font-size:1rem}#wave-card{width:auto;min-width:0;max-width:86vw;padding:0 16px}#killfeed{top:236px;right:16px}}
+/* UI section: on desktop the notice sits at top 32% (step 54: the wave
+   banner moved to the top edge, so it no longer shares the notice band). */
+@media(min-width:801px){#notice{top:32%}#voice-line{top:39%}}
+
+.key-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%;z-index:-1;filter:brightness(.82) saturate(.9);pointer-events:none}
+.intro{isolation:isolate}
+@media(max-width:800px){.key-art{object-position:70% 20%}}
+
+/* Round 82 (T8): in-game settings — four slider rows inside the pause panel.
+   DOM only, so the 3D pass gains no draw calls. 44px rows keep the thumbs
+   thumb-sized on a phone; the amber accent carries the focus ring. */
+.settings-ref{pointer-events:auto;width:min(560px,88vw);border:1px solid var(--border);border-radius:var(--r1);background:#0b0f0c88;padding:var(--s2) var(--s3);text-align:left}
+.settings-ref h3{margin:0 0 var(--s2);font-size:var(--sm);color:var(--accent);letter-spacing:.12em;font-weight:600}
+.set-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 var(--s2);min-height:44px}
+.set-row label{font-size:var(--xs);color:var(--text)}
+.set-row input[type=range]{grid-column:1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.set-row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#2a352b}
+.set-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--accent);border:1px solid #0b0f0c;box-shadow:0 1px 3px #0008}
+.set-row input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#2a352b}
+.set-row input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:1px solid #0b0f0c}
+.set-row input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r1)}
+.set-row output{grid-column:2;grid-row:1 / span 2;font-size:var(--xs);color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.set-note{margin:var(--s1) 0 0;font-size:11px;color:var(--muted)}
+.outfit-ref{margin-top:var(--s2)}
+.outfit-ref h3{margin:0 0 var(--s2);font-size:var(--sm);color:var(--accent);letter-spacing:.12em;font-weight:600}
+.outfit-row{display:flex;flex-wrap:wrap;gap:6px}
+.outfit-btn span{display:block;font-size:var(--xs);opacity:.7}
+.outfit-btn.selected{outline:2px solid var(--accent);outline-offset:1px}
+.outfit-btn:disabled{opacity:.38;cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){.set-row input[type=range]::-webkit-slider-thumb{transition:transform .12s ease-out}}
+.set-row input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+
+/* The pause panel now carries four slider rows; on a short viewport it scrolls
+   instead of clipping the Resume button, and the section gap tightens so the
+   whole panel still fits 1280x720 without scrolling. */
+#paused{overflow-y:auto;justify-content:safe center;gap:var(--s2)}
+
+/* Step 41 (director review): office cold-open overlay — a skippable fiction
+   card over the running game. Reuses .screen/.modal; the 85% backdrop lets
+   the plaza show faintly through so the player is never fully blind. */
+#cold-open{z-index:11;background:#0b0f0cd9}
+#cold-open h2{max-width:22ch}
+/* Step 48: staged onboarding — one objective at a time. While the coach
+   prompt runs, the city-mission stack (car guide / objective / clock /
+   zone / wanted) is hidden; the wave line, district label and minimap stay. */
+body.onboarding #objective,body.onboarding #car-guide,body.onboarding #city-status,body.onboarding #zone,body.onboarding #wanted{display:none!important}
+/* Local-only high scores (this device only): menu + victory + defeat */
+.ls{margin:var(--s3) auto 0;max-width:26rem;text-align:center}
+.ls-title{margin:0 0 var(--s1);font:600 var(--sm) var(--body);color:var(--accent);letter-spacing:.08em}
+.ls-empty{margin:0;font:var(--xs) var(--body);color:var(--muted)}
+.ls-notice{margin:0 0 var(--s1);font:var(--xs) var(--body);color:var(--accent)}
+.keybind-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--s2);min-height:44px}
+.keybind-row span{font-size:var(--xs);color:var(--text)}
+.keybind-row button{min-width:7em}
+.ls-list{margin:0;padding-left:1.6rem;text-align:left;font:var(--xs)/1.6 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.intro-copy .ls{margin-inline:0;text-align:left}
+
+/* blindspot 2026-12-19: short landscape (640x360) clipped .city-nav 24px above the viewport (bottom:180px + 204px tall > 360px) */
+@media(max-height:430px){.city-nav{width:100px;top:auto;bottom:118px}}
