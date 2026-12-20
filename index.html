@@ -1,121 +1,135 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<!-- 5-judge #51 (P3): the bundle is one giant inline script, so a strict CSP
-     would need 'unsafe-inline' anyway and gains almost nothing. What CAN be
-     done in-page: break out of foreign frames (clickjacking) and lock the
-     referrer. The real hardening belongs in host headers — recommended for
-     the production host:
-       Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
-       X-Frame-Options: DENY
-       Referrer-Policy: strict-origin-when-cross-origin
-       Permissions-Policy: geolocation=(), camera=(), microphone=() -->
-<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-<script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three.module.js",
-    "three/addons/": "./vendor/addons/",
-    "/assets/characters/body.json": "./vendor/asset-modules/assets/characters/body.json.js",
-    "/assets/characters/outfit.json": "./vendor/asset-modules/assets/characters/outfit.json.js",
-    "/assets/characters/hair.json": "./vendor/asset-modules/assets/characters/hair.json.js",
-    "/assets/vehicles/car.json": "./vendor/asset-modules/assets/vehicles/car.json.js",
-    "/assets/gothic-statue.json": "./vendor/asset-modules/assets/gothic-statue.json.js",
-    "/assets/cobblestone-color.jpg": "./vendor/asset-modules/assets/cobblestone-color.jpg.js",
-    "/assets/cobblestone-normal.jpg": "./vendor/asset-modules/assets/cobblestone-normal.jpg.js",
-    "/assets/cobblestone-roughness.jpg": "./vendor/asset-modules/assets/cobblestone-roughness.jpg.js"
-  }
-}
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0F0C">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
 <title>Midnight Requiem</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ed4c57' d='M8 4h13l12 16-12 16H8l12-16z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/src/style.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05060a;color:#e8e6df;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
+  h1{font-weight:normal;letter-spacing:.08em;margin:0 0 12px}
+  p{color:#b9b4a4;margin:6px 0;line-height:1.5}
+  button{font:inherit;font-size:20px;padding:14px 44px;margin-top:18px;background:#1a1d2e;color:#e8e6df;border:1px solid #8a7f5c;border-radius:8px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  #bar{width:min(420px,84vw);height:8px;background:#1a1d2e;border:1px solid #3a3f5c;border-radius:4px;margin:22px auto 0;overflow:hidden;display:none}
+  #fill{height:100%;width:0%;background:#8a7f5c;transition:width .2s}
+  #s{margin-top:14px;color:#b9b4a4;min-height:1.4em;font-variant-numeric:tabular-nums}
+  #e{margin-top:10px;color:#e08a7a;min-height:1.4em}
+</style>
 </head>
 <body>
-<main id="stage" aria-label="3D demon-hunting arena"></main>
-<div class="vignette" aria-hidden="true"></div>
-<header id="masthead"><span class="brand" aria-label="Midnight Requiem"><span class="sigil">D</span><span>Midnight Requiem<small>Demon Hunt</small></span></span><span class="chapter">Chapter 01 <span> / </span> Midnight Requiem</span><button id="help" class="quiet">Hunter's Guide</button></header>
-<section id="start" class="screen intro">
- <div class="intro-copy"><p class="eyebrow">Season 01 · Ashfall Island</p><h1><span>Drop in. Gear up.</span><br>Be the last hunter <em>standing.</em></h1><p class="lede">A demon hunt with a shrinking safe zone, scavenged weapons and tight gunplay. Pick a mode and deploy.</p>
- <div class="mode-picker" aria-label="Game mode"><button id="mode-royale" class="selected" aria-pressed="true">Last Hunter <small>Shrinking circle · 4 waves</small></button><button id="mode-waves" aria-pressed="false">Demon Hunt <small>10 waves · no circle</small></button></div>
- <button id="btn-start" class="primary" disabled>Deploy now</button><p id="load-status" role="status">Loading textures and the 3D scene</p><button id="start-guide-nudge" class="quiet" hidden>New here? Open the 30-second Hunter's Guide →</button><p class="micro">Third-person by default · keyboard and mouse · no sign-up</p><div class="ls" id="ls-menu"></div></div>
- <div class="character-label"><span>01 / Demon Hunter</span><strong>Dante</strong><p>Ebony &amp; Ivory <i> / </i> Rebellion</p></div>
- <footer class="intro-foot"><span>Independent fan project · private build</span><button id="credits-open" class="quiet">Sources ↗</button></footer>
-</section>
-<!-- Step 41 (director review): office cold open — Dante's shop desk, a Patty
-     note, Morrison's call. A skippable overlay over the already-running game
-     (start() runs first, so wave 1 and the grace window are never delayed);
-     any key/click or the Skip button dismisses it, 3 beats × 8 s = 24 s max. -->
-<section id="cold-open" class="screen modal" hidden aria-label="Cold open">
- <p class="eyebrow">Devil May Cry · Ashfall Island</p>
- <h2 id="cold-open-title">The office, past midnight.</h2>
- <p id="cold-open-text"></p>
- <p class="micro">Any key or click skips · the hunt has already begun</p>
- <button id="cold-open-skip" class="primary">Skip — hunt now ↓</button>
-</section>
-<section id="hud" hidden aria-label="Combat info">
- <div id="compass" aria-hidden="true"><div id="compass-strip"><span>N</span><span>E</span><span>S</span><span>W</span><span>N</span><span>E</span><span>S</span><span>W</span><span>N</span><span>E</span><span>S</span><span>W</span><span>N</span></div></div>
- <div id="dt-timer" hidden>DEVIL TRIGGER — 3:00</div>
- <div class="mission"><span class="eyebrow" id="district-label">Ashfall / Cathedral District</span><strong id="wave"></strong><span id="zone"></span><span id="wanted"></span></div>
- <div class="city-nav"><canvas id="minimap" width="132" height="132" aria-label="City map: white triangle is you, red dots are enemies, green dots are loot, gold dot is the car, gold square is the destination, red ring is the safe zone, blue dot is the airdrop"></canvas><span id="city-status"></span><strong id="car-guide"></strong><span id="objective"></span><small class="legend"><span style="color:#fff">▲</span> you · <span style="color:#ff6671">●</span> enemy · <span style="color:#92cfb4">●</span> loot · <span style="color:#ffd392">●</span> car · <span style="color:#ffd392">□</span> target · <span style="color:#ff6671">○</span> zone · <span style="color:#79bdff">●</span> airdrop</small></div>
- <div class="style-rank"><small>Style Rank</small><strong id="rank">D</strong><span id="combo">0 combo</span><div class="meter"><i id="style-fill"></i></div></div>
- <div id="crosshair" aria-hidden="true">+</div><div id="hitmarker" aria-hidden="true">×</div><div id="killfeed" role="status"></div><div id="threat" aria-hidden="true"></div><div id="damage-flash"></div>
- <div class="vitals"><span class="eyebrow">Dante <span id="health-text">100 HP</span></span><div class="meter health"><i id="health-fill"></i></div><div class="armor-row"><div class="meter armor"><i id="armor-fill"></i></div><small id="armor-text">40</small></div><div class="energy-label"><span>Devil Trigger <kbd>Q</kbd></span><span id="energy">0%</span></div><div class="meter"><i id="energy-fill"></i></div></div>
- <div class="ammo"><small id="weapon-name">Ebony &amp; Ivory</small><small id="stance"></small><strong id="ammo">24 <small>/ ∞</small></strong><span id="score">0 kills</span></div>
- <div id="notice" role="status"></div><div class="game-toolbar">
- <div id="boss-bar" hidden role="status" aria-label="Boss health"><div class="boss-head"><span id="boss-name">THE DEMON LORD</span></div><div class="meter boss"><i id="boss-fill"></i></div></div>
- <div id="wave-card" hidden aria-live="polite"><strong id="wave-card-title">WAVE 1</strong><span id="wave-card-sub"></span></div><button id="camera-toggle" class="quiet" aria-label="Toggle camera view">Third person</button><button id="mute-toggle" class="quiet" aria-label="Mute or unmute audio (M)">Sound on</button><button id="pause-toggle" class="quiet" aria-label="Pause game">Ⅱ</button></div>
- <div class="desktop-guide"><span><kbd>WASD</kbd> Move</span><span><kbd>Click</kbd> Shoot</span><span><kbd>Shift</kbd> Run</span><span><kbd>Space</kbd> Jump</span><span><kbd>Z</kbd> Aim</span><span><kbd>C</kbd> Crouch</span><span><kbd>X</kbd> Slide</span><span><kbd>B</kbd> Dash</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> Weapons</span><span><kbd>F</kbd> Sword</span><span><kbd>Q</kbd> Devil Trigger</span><span><kbd>V</kbd> View</span><span><kbd>T</kbd> Weather</span><span><kbd>E</kbd> Car</span><span><kbd>R</kbd> Reload</span><span><kbd>▲</kbd> Threat direction</span></div>
-</section>
-<div id="voice-line" role="status"></div>
-<div id="touch-ui" hidden><div id="look-zone" aria-label="Drag to look"></div><div id="joy-base" role="group" aria-label="Movement joystick"><div id="joy-knob"></div></div><div class="touch-actions"><input type="checkbox" id="hud-more-toggle" class="hud-more-toggle" aria-label="Show more actions"><div class="touch-more"><button id="btn-trigger">Devil Trigger</button><button id="btn-reload">Reload</button><button id="btn-interact">Car</button><button id="btn-weapon">Weapon</button><button id="btn-ads">Aim</button><button id="btn-crouch">Crouch</button><button id="btn-slide">Slide</button></div><div class="touch-primary"><button id="btn-fire" class="fire">Fire</button><button id="btn-jump">Jump</button><button id="btn-melee">Sword</button><button id="btn-dash">Dash</button><label for="hud-more-toggle" class="hud-more-btn" aria-label="More actions"></label></div></div></div>
-<section id="paused" class="screen modal" hidden><p class="eyebrow">Catch your breath</p><h2>The hunt will wait.</h2><p class="micro" id="resume-hint">Click to resume</p><button id="btn-resume" class="primary">Resume Hunt</button><button id="paused-guide" class="quiet">Hunter's Guide</button><div class="settings-ref" id="paused-settings" aria-label="Settings"><h3>Settings</h3><div class="set-row"><label for="set-sfx">Sound effects</label><input id="set-sfx" type="range" min="0" max="100" step="1" value="100"><output id="set-sfx-out" for="set-sfx">100%</output></div><div class="set-row"><label for="set-music">Music</label><input id="set-music" type="range" min="0" max="100" step="1" value="100"><output id="set-music-out" for="set-music">100%</output></div><div class="set-row"><label for="set-brightness">Brightness</label><input id="set-brightness" type="range" min="60" max="160" step="1" value="100"><output id="set-brightness-out" for="set-brightness">100%</output></div><div class="set-row"><label for="set-sensitivity">Look sensitivity</label><input id="set-sensitivity" type="range" min="30" max="220" step="5" value="100"><output id="set-sensitivity-out" for="set-sensitivity">100%</output></div><div class="set-row"><label for="set-fov">Field of view</label><input id="set-fov" type="range" min="60" max="90" step="1" value="70"><output id="set-fov-out" for="set-fov">70°</output></div><div class="set-row"><label for="set-hold-toggle">Toggle run / fire (no holding)</label><input id="set-hold-toggle" type="checkbox"></div><p class="set-note" id="set-note">Applies instantly · saved on this device</p><div class="outfit-ref" id="outfit-picker" aria-label="Outfit"><h3>Outfit</h3><div class="outfit-row"><button class="quiet outfit-btn" data-outfit="classic">Classic<span>Default outfit</span></button><button class="quiet outfit-btn" data-outfit="midnight">Midnight<span>Clear wave 3</span></button><button class="quiet outfit-btn" data-outfit="ivory">Ivory<span>Clear wave 5</span></button><button class="quiet outfit-btn" data-outfit="deviltrigger">Devil Trigger<span>Clear wave 7</span></button><button class="quiet outfit-btn" data-outfit="armored">Armored<span>Clear wave 10 — victory</span></button></div><p class="set-note">Cosmetic only — no stat changes · locked outfits unlock by clearing waves</p></div></div><details id="keybinds" class="controls-ref"><summary>Key bindings</summary><div id="keybind-rows"></div><p class="set-note" id="keybind-status" role="status">Select a binding, then press a key. A key already in use swaps with its current action. Esc cancels.</p><button id="keybind-reset" class="quiet">Reset default keys</button></details><details id="paused-controls" class="controls-ref"><summary>Controls</summary><dl><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd><dt>Look / Shoot</dt><dd>Mouse / Left click</dd><dt>Run / Jump</dt><dd><kbd>Shift</kbd> / <kbd>Space</kbd></dd><dt>Aim / Crouch / Slide</dt><dd><kbd>Z</kbd> / <kbd>C</kbd> / <kbd>X</kbd></dd><dt>Weapons</dt><dd><kbd>1</kbd> pistols · <kbd>2</kbd> assault rifle · <kbd>3</kbd> shotgun · <kbd>4</kbd> Vantage 81 (once picked up)</dd><dt>Sword / Devil Trigger</dt><dd><kbd>F</kbd> / <kbd>Q</kbd></dd><dt>View / Car / Reload</dt><dd><kbd>V</kbd> / <kbd>E</kbd> / <kbd>R</kbd></dd><dt>Weather</dt><dd><kbd>T</kbd> cycle rain / fog / clear</dd><dt>Pause / Resume</dt><dd><kbd>Esc</kbd></dd></dl></details><button id="btn-home" class="quiet">End Round &amp; Main Menu</button></section>
-<section id="game-over" class="screen defeat-screen" hidden>
-  <p class="eyebrow">The hunt ends · Midnight Requiem</p>
-  <div class="v-ornament" aria-hidden="true">
-    <canvas id="go-engrave" width="680" height="56"></canvas>
-    <svg viewBox="0 0 340 28" width="340" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="var(--danger)" stroke-width="1" opacity=".4">
-        <path d="M14 14 C 54 24, 84 4, 122 14 S 154 22, 164 14"/>
-        <path d="M326 14 C 286 24, 256 4, 218 14 S 186 22, 176 14"/>
-      </g>
-      <path d="M170 24 L 178 14 L 170 4 L 162 14 Z" fill="none" stroke="var(--danger)" stroke-width="1.2"/>
-      <path d="M170 8 L 170 20" stroke="var(--danger)" stroke-width=".8" opacity=".8"/>
-    </svg>
-  </div>
-  <h2 id="end-title"></h2>
-  <p id="final-score" class="d-score"></p><p id="go-notice" class="d-score"></p>
-  <div class="ls" id="ls-defeat"></div>
-  <button id="btn-restart" class="primary">Retry</button><button id="btn-menu" class="quiet">Main Menu</button>
-</section>
-<section id="victory" class="screen victory-screen" hidden>
-  <p class="eyebrow">Ten waves survived · Midnight Requiem</p>
-  <div class="v-ornament" aria-hidden="true">
-    <canvas id="v-engrave" width="680" height="56"></canvas>
-    <svg viewBox="0 0 340 28" width="340" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="var(--accent)" stroke-width="1" opacity=".55">
-        <path d="M8 14 C 48 4, 78 24, 116 14 S 150 6, 162 14"/>
-        <path d="M332 14 C 292 4, 262 24, 224 14 S 190 6, 178 14"/>
-      </g>
-      <path d="M170 4 L 178 14 L 170 24 L 162 14 Z" fill="var(--accent)"/>
-    </svg>
-  </div>
-  <h2>The night is over.<br>You remained.</h2>
-  <p id="v-flavour" class="eyebrow"></p>
-  <p id="v-stats" class="v-stats"></p>
-  <p class="v-rank-line">Style Rank <strong id="v-rank"></strong></p>
-  <div class="ls" id="ls-victory"></div>
-  <button id="v-again" class="primary">Hunt Again</button>
-  <button id="v-menu" class="quiet">Main Menu</button>
-</section>
-<dialog id="guide"><button class="dialog-close quiet" data-close aria-label="Close">×</button><p class="eyebrow">Hunter's Guide</p><h2>Never stop moving.</h2><p>Default keys (remappable in pause Settings): WASD to move, mouse to look, click to shoot. Shift to run, Space to jump, R to reload, F for a Rebellion attack, Q to activate Devil Trigger when your energy is full, V to switch between first- and third-person view, E to enter or exit the car, and Esc to pause and resume. If mouse capture is released, the hunt auto-pauses; click the screen or Resume Hunt to continue.</p><p>Keys 1 to 4: switch to a picked-up weapon — the Vantage 81 sniper rifle (key 4) hits hard and slow with a tighter scope when you aim; Z or the Aim button: precise aiming; C: crouch; X: slide. The car is marked by a light pillar and a gold dot on the map. Drive it to the gold square in the south of the city for a reward. Red barrels explode; don't hurt civilians or your wanted level rises. Every 500 points grants 25 bonus armor. In Last Hunter mode, a blue airdrop lands from second 45.</p><p>Collect health, armor and energy; chain pistols, sword and jumps to raise your Style Rank. The rank decays over time and when you take damage. Devil Trigger grants extra power and speed for 8 seconds.</p><p>Last Hunter: beat 4 waves before the circle takes you down. The wanted level speeds up demon attacks and fades over time. Cars along the field are drivable. From wave 6 the horde fields shielded Wardens — their steel plates turn frontal gunfire away until they telegraph a swing; sword them or shoot the moment the guard drops. From wave 6 the horde also pours out of the west cemetery district: past the iron gate on the central lane lie the graves, mausoleums and cold teal wisps, and the mission eyebrow names the district you stand in. From wave 5 the faster demons sidestep sideways when you aim down sights at them or land a shot — lead them or melee. At wave 10 the demon lord transforms below half health: the air burns red around him, his swings telegraph faster, and every attack becomes a triple-shot volley — burst him down before the court closes in.</p><button id="guide-play" class="primary">Got it</button></dialog>
-<dialog id="credits"><button class="dialog-close quiet" data-close aria-label="Close">×</button><h2>Built from light and stone.</h2><p>Character bodies, hair and outfits are built from Quaternius glTF models and redesigned for this project. The <a href="https://quaternius.com/packs/universalbasecharacters.html" target="_blank" rel="noreferrer">body and hair models</a> and <a href="https://quaternius.com/packs/modularcharacteroutfitsfantasy.html" target="_blank" rel="noreferrer">fantasy outfits</a> are by Quaternius. Dante and the weapon names are fan references and this game is not an official product.</p><p>Texture: <a href="https://polyhaven.com/a/cobblestone_floor_01" target="_blank" rel="noreferrer">Cobblestone Floor 01 — Rob Tuytel / Poly Haven</a>. Model: <a href="https://polyhaven.com/a/gothic_statue" target="_blank" rel="noreferrer">Gothic Statue / Poly Haven</a>.</p><p>The <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar" target="_blank" rel="noreferrer">Toy Car</a> model: Guido Odendahl; materials by Eric Chadwick. The glTF model is used for parked cars and traffic.</p><p>Built with Three.js and addons.</p></dialog>
-<section id="error" class="screen modal" hidden><h2>Scene failed to load</h2><p id="error-text"></p><button class="primary" id="retry">Retry</button></section>
-<pre id="autotest-log" hidden aria-live="polite"></pre>
-<script type="module" src="/src/main.js"></script>
+<main>
+  <h1>Midnight Requiem</h1>
+  <p>The exact game (build b0ab0747, 136,798,321 bytes) loads from its 28 parts, then starts full-screen.</p>
+  <p>Download is 136.8 MB — Wi-Fi recommended. Keep this tab in front until it starts.</p>
+  <button id="b">Play</button>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="s"></div>
+  <div id="e"></div>
+</main>
+<script>
+(function () {
+  var TOTAL = 136798321;
+  var NAMES = [], SIZES = [4000000];
+  for (var i = 0; i < 28; i++) {
+    NAMES.push(String.fromCharCode(97 + Math.floor(i / 26)) + String.fromCharCode(97 + (i % 26)));
+    if (i > 0 && i < 27) SIZES.push(5000000);
+  }
+  SIZES.push(2798321); // aa=4,000,000, ab..ba=26 x 5,000,000, bb=2,798,321
+
+  var b = document.getElementById('b'), s = document.getElementById('s'),
+      e = document.getElementById('e'), bar = document.getElementById('bar'),
+      fill = document.getElementById('fill');
+  var received = new Array(28).fill(0), chunksByPart = new Array(28), doneParts = 0;
+
+  function fmt(n) { return (n / 1048576).toFixed(1); }
+  function progress() {
+    var got = 0;
+    for (var i = 0; i < 28; i++) got += received[i];
+    var pct = Math.min(100, Math.floor(got * 100 / TOTAL));
+    fill.style.width = pct + '%';
+    s.textContent = 'Loading ' + fmt(got) + ' / ' + fmt(TOTAL) + ' MB (' + pct + '%) — parts ' + doneParts + ' / 28';
+  }
+
+  function fetchPart(i) {
+    var name = 'game.html.part-' + NAMES[i];
+    var urls = [
+      'parts/' + name,
+      'https://raw.githubusercontent.com/mohwyyyss/midnight-requiem/main/parts/' + name
+    ];
+    var attempt = 0;
+    function tryOnce() {
+      var url = urls[Math.min(attempt, urls.length - 1)];
+      received[i] = 0;
+      return fetch(url, { cache: 'force-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+        if (!r.body || !r.body.getReader) {
+          return r.arrayBuffer().then(function (buf) { return [new Uint8Array(buf)]; });
+        }
+        var reader = r.body.getReader(), chunks = [];
+        function pump() {
+          return reader.read().then(function (res) {
+            if (res.done) return chunks;
+            chunks.push(res.value);
+            received[i] += res.value.byteLength;
+            progress();
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function (chunks) {
+        var size = 0;
+        for (var j = 0; j < chunks.length; j++) size += chunks[j].byteLength;
+        if (size !== SIZES[i]) throw new Error(name + ' size ' + size + ' != ' + SIZES[i]);
+        received[i] = size;
+        chunksByPart[i] = chunks;
+        doneParts++;
+        progress();
+      }).catch(function (err) {
+        attempt++;
+        if (attempt > 3) throw err;
+        return new Promise(function (res) { setTimeout(res, 800 * attempt); }).then(tryOnce);
+      });
+    }
+    return tryOnce();
+  }
+
+  b.onclick = function () {
+    b.disabled = true;
+    e.textContent = '';
+    bar.style.display = 'block';
+    received.fill(0); doneParts = 0;
+    progress();
+    var next = 0;
+    function worker() {
+      if (next >= 28) return Promise.resolve();
+      var i = next++;
+      return fetchPart(i).then(worker);
+    }
+    var workers = [];
+    for (var w = 0; w < 6; w++) workers.push(worker());
+    Promise.all(workers).then(function () {
+      var all = [], total = 0;
+      for (var i = 0; i < 28; i++) {
+        for (var j = 0; j < chunksByPart[i].length; j++) {
+          all.push(chunksByPart[i][j]);
+          total += chunksByPart[i][j].byteLength;
+        }
+      }
+      if (total !== TOTAL) throw new Error('assembled ' + total + ' != ' + TOTAL + ' bytes');
+      s.textContent = 'Starting (' + total.toLocaleString('en-US') + ' bytes)...';
+      // Top-level navigation, NOT an iframe: the game frame-busts foreign
+      // frames (top !== self), and top-level keeps fullscreen, pointer
+      // lock and localStorage working on the phone.
+      location.replace(URL.createObjectURL(new Blob(all, { type: 'text/html' })));
+    }).catch(function (err) {
+      e.textContent = 'Error: ' + err.message + ' — check connection and tap Play again (finished parts stay cached).';
+      s.textContent = '';
+      b.disabled = false;
+    });
+  };
+})();
+</script>
 </body>
 </html>
