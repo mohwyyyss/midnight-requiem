@@ -1,1 +1,135 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Requiem</title><style>body{margin:0;background:#05060a;color:#e8e6df;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;text-align:center}button{font:inherit;font-size:20px;padding:14px 34px;background:#1a1d2e;color:#e8e6df;border:1px solid #8a7f5c;border-radius:8px;cursor:pointer}#s{margin-top:18px;color:#b9b4a4}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}</style></head><body><main id="m"><h1>Midnight Requiem</h1><p>The exact 136 MB game loads from its 28 parts.</p><button id="b">Play</button><div id="s"></div></main><script>const b=document.getElementById('b'),s=document.getElementById('s');b.onclick=async()=>{b.disabled=true;try{const p=[];for(let i=0;i<28;i++){const x=String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26);s.textContent='Loading part '+(i+1)+' / 28';const r=await fetch('https://raw.githubusercontent.com/mohwyyyss/midnight-requiem/main/parts/game.html.part-'+x);if(!r.ok)throw Error(x+' '+r.status);p.push(await r.blob())}s.textContent='Starting...';const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad';f.src=URL.createObjectURL(new Blob(p,{type:'text/html'}));document.body.appendChild(f);document.getElementById('m').remove()}catch(e){s.textContent='Error: '+e.message;b.disabled=false}};</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<title>Midnight Requiem</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05060a;color:#e8e6df;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
+  h1{font-weight:normal;letter-spacing:.08em;margin:0 0 12px}
+  p{color:#b9b4a4;margin:6px 0;line-height:1.5}
+  button{font:inherit;font-size:20px;padding:14px 44px;margin-top:18px;background:#1a1d2e;color:#e8e6df;border:1px solid #8a7f5c;border-radius:8px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  #bar{width:min(420px,84vw);height:8px;background:#1a1d2e;border:1px solid #3a3f5c;border-radius:4px;margin:22px auto 0;overflow:hidden;display:none}
+  #fill{height:100%;width:0%;background:#8a7f5c;transition:width .2s}
+  #s{margin-top:14px;color:#b9b4a4;min-height:1.4em;font-variant-numeric:tabular-nums}
+  #e{margin-top:10px;color:#e08a7a;min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Midnight Requiem</h1>
+  <p>The exact game (build b0ab0747, 136,798,321 bytes) loads from its 28 parts, then starts full-screen.</p>
+  <p>Download is 136.8 MB — Wi-Fi recommended. Keep this tab in front until it starts.</p>
+  <button id="b">Play</button>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="s"></div>
+  <div id="e"></div>
+</main>
+<script>
+(function () {
+  var TOTAL = 136798321;
+  var NAMES = [], SIZES = [4000000];
+  for (var i = 0; i < 28; i++) {
+    NAMES.push(String.fromCharCode(97 + Math.floor(i / 26)) + String.fromCharCode(97 + (i % 26)));
+    if (i > 0 && i < 27) SIZES.push(5000000);
+  }
+  SIZES.push(2798321); // aa=4,000,000, ab..ba=26 x 5,000,000, bb=2,798,321
+
+  var b = document.getElementById('b'), s = document.getElementById('s'),
+      e = document.getElementById('e'), bar = document.getElementById('bar'),
+      fill = document.getElementById('fill');
+  var received = new Array(28).fill(0), chunksByPart = new Array(28), doneParts = 0;
+
+  function fmt(n) { return (n / 1048576).toFixed(1); }
+  function progress() {
+    var got = 0;
+    for (var i = 0; i < 28; i++) got += received[i];
+    var pct = Math.min(100, Math.floor(got * 100 / TOTAL));
+    fill.style.width = pct + '%';
+    s.textContent = 'Loading ' + fmt(got) + ' / ' + fmt(TOTAL) + ' MB (' + pct + '%) — parts ' + doneParts + ' / 28';
+  }
+
+  function fetchPart(i) {
+    var name = 'game.html.part-' + NAMES[i];
+    var urls = [
+      'parts/' + name,
+      'https://raw.githubusercontent.com/mohwyyyss/midnight-requiem/main/parts/' + name
+    ];
+    var attempt = 0;
+    function tryOnce() {
+      var url = urls[Math.min(attempt, urls.length - 1)];
+      received[i] = 0;
+      return fetch(url, { cache: 'force-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+        if (!r.body || !r.body.getReader) {
+          return r.arrayBuffer().then(function (buf) { return [new Uint8Array(buf)]; });
+        }
+        var reader = r.body.getReader(), chunks = [];
+        function pump() {
+          return reader.read().then(function (res) {
+            if (res.done) return chunks;
+            chunks.push(res.value);
+            received[i] += res.value.byteLength;
+            progress();
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function (chunks) {
+        var size = 0;
+        for (var j = 0; j < chunks.length; j++) size += chunks[j].byteLength;
+        if (size !== SIZES[i]) throw new Error(name + ' size ' + size + ' != ' + SIZES[i]);
+        received[i] = size;
+        chunksByPart[i] = chunks;
+        doneParts++;
+        progress();
+      }).catch(function (err) {
+        attempt++;
+        if (attempt > 3) throw err;
+        return new Promise(function (res) { setTimeout(res, 800 * attempt); }).then(tryOnce);
+      });
+    }
+    return tryOnce();
+  }
+
+  b.onclick = function () {
+    b.disabled = true;
+    e.textContent = '';
+    bar.style.display = 'block';
+    received.fill(0); doneParts = 0;
+    progress();
+    var next = 0;
+    function worker() {
+      if (next >= 28) return Promise.resolve();
+      var i = next++;
+      return fetchPart(i).then(worker);
+    }
+    var workers = [];
+    for (var w = 0; w < 6; w++) workers.push(worker());
+    Promise.all(workers).then(function () {
+      var all = [], total = 0;
+      for (var i = 0; i < 28; i++) {
+        for (var j = 0; j < chunksByPart[i].length; j++) {
+          all.push(chunksByPart[i][j]);
+          total += chunksByPart[i][j].byteLength;
+        }
+      }
+      if (total !== TOTAL) throw new Error('assembled ' + total + ' != ' + TOTAL + ' bytes');
+      s.textContent = 'Starting (' + total.toLocaleString('en-US') + ' bytes)...';
+      // Top-level navigation, NOT an iframe: the game frame-busts foreign
+      // frames (top !== self), and top-level keeps fullscreen, pointer
+      // lock and localStorage working on the phone.
+      location.replace(URL.createObjectURL(new Blob(all, { type: 'text/html' })));
+    }).catch(function (err) {
+      e.textContent = 'Error: ' + err.message + ' — check connection and tap Play again (finished parts stay cached).';
+      s.textContent = '';
+      b.disabled = false;
+    });
+  };
+})();
+</script>
+</body>
+</html>
