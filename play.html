@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Midnight Requiem</h1>
-  <p>The exact game (build c742a828, 136,800,030 bytes) loads from its 28 parts, then starts full-screen.</p>
+  <p>The exact game (build 30366f12, 136,795,784 bytes) loads from its 28 parts, then starts full-screen.</p>
   <p>Download is 136.8 MB — Wi-Fi recommended. Keep this tab in front until it starts.</p>
   <button id="b">Play</button>
   <div id="bar"><div id="fill"></div></div>
@@ -30,13 +30,13 @@
 </main>
 <script>
 (function () {
-  var TOTAL = 136800030;
+  var TOTAL = 136795784;
   var NAMES = [], SIZES = [4000000];
   for (var i = 0; i < 28; i++) {
     NAMES.push(String.fromCharCode(97 + Math.floor(i / 26)) + String.fromCharCode(97 + (i % 26)));
     if (i > 0 && i < 27) SIZES.push(5000000);
   }
-  SIZES.push(2800030); // aa=4,000,000, ab..ba=26 x 5,000,000, bb=2,800,030
+  SIZES.push(2795784); // aa=4,000,000, ab..ba=26 x 5,000,000, bb=2,795,784
 
   var b = document.getElementById('b'), s = document.getElementById('s'),
       e = document.getElementById('e'), bar = document.getElementById('bar'),
