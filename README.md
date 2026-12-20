@@ -47,3 +47,4 @@ File manifest with SHA-256: `docs/MANIFEST.tsv`.
 
 Original fan-made work with its own voices and artwork. Asset licences are
 being cleared/stripped; see docs for status.
+Deployment: Maxlayer Cloud (auto-deploy from main).
